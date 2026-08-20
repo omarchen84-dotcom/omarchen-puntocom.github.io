@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cotizaciones</title>
+    <link rel="stylesheet" href="Estilo.css">
+</head>
+
+<body>
+
+<header>
+    <h1>Cotizaciones Registradas</h1>
+</header>
+
+<nav>
+    <ul>
+        <li><a href="index.html">Inicio</a></li>
+        <li><a href="obras.html">Obras</a></li>
+        <li><a href="contacto.html">Contacto</a></li>
+        <li><a href="cotizaciones.html">Cotizaciones</a></li>
+    </ul>
+</nav>
+
+<main>
+
+<div class="tarjeta">
+
+    <h2>Listado de Cotizaciones</h2>
+
+    <div class="tabla-contenedor">
+
+        <table>
+
+            <thead>
+                <tr>
+                    <th>ID</th>
+                    <th>Nombre</th>
+                    <th>Cantidad de Personas</th>
+                    <th>Fecha</th>
+                    <th>Editar</th>
+                    <th>Eliminar</th>
+                </tr>
+            </thead>
+
+            <tbody id="tablaCotizaciones">
+            </tbody>
+
+        </table>
+
+    </div>
+
+    <p id="sinCotizaciones"></p>
+
+</div>
+
+</main>
+
+<script>
+
+function mostrarCotizaciones() {
+
+    let cotizaciones =
+        JSON.parse(localStorage.getItem("cotizaciones")) || [];
+
+    let tabla =
+        document.getElementById("tablaCotizaciones");
+
+    let mensaje =
+        document.getElementById("sinCotizaciones");
+
+    tabla.innerHTML = "";
+
+    if (cotizaciones.length === 0) {
+
+        mensaje.textContent =
+            "No hay cotizaciones registradas.";
+
+        return;
+    }
+
+    mensaje.textContent = "";
+
+    cotizaciones.forEach(function(cotizacion) {
+
+        let fila = document.createElement("tr");
+
+        fila.innerHTML = `
+            <td>${cotizacion.id}</td>
+            <td>${cotizacion.nombre}</td>
+            <td>${cotizacion.personas}</td>
+            <td>${cotizacion.fecha}</td>
+
+            <td>
+                <button onclick="editarCotizacion(${cotizacion.id})">
+                    Editar
+                </button>
+            </td>
+
+            <td>
+                <button onclick="eliminarCotizacion(${cotizacion.id})">
+                    Eliminar
+                </button>
+            </td>
+        `;
+
+        tabla.appendChild(fila);
+
+    });
+
+}
+
+
+function editarCotizacion(id) {
+
+    let cotizaciones =
+        JSON.parse(localStorage.getItem("cotizaciones")) || [];
+
+    let cotizacion =
+        cotizaciones.find(function(item) {
+            return item.id === id;
+        });
+
+    if (!cotizacion) {
+        return;
+    }
+
+    let nuevoNombre =
+        prompt("Ingrese el nuevo nombre:", cotizacion.nombre);
+
+    if (nuevoNombre === null || nuevoNombre.trim() === "") {
+        return;
+    }
+
+    let nuevasPersonas =
+        prompt(
+            "Ingrese la cantidad de personas:",
+            cotizacion.personas
+        );
+
+    if (nuevasPersonas === null || nuevasPersonas <= 0) {
+        return;
+    }
+
+    cotizacion.nombre = nuevoNombre;
+    cotizacion.personas = nuevasPersonas;
+
+    localStorage.setItem(
+        "cotizaciones",
+        JSON.stringify(cotizaciones)
+    );
+
+    mostrarCotizaciones();
+
+}
+
+
+function eliminarCotizacion(id) {
+
+    let confirmar =
+        confirm("¿Desea eliminar esta cotización?");
+
+    if (!confirmar) {
+        return;
+    }
+
+    let cotizaciones =
+        JSON.parse(localStorage.getItem("cotizaciones")) || [];
+
+    cotizaciones =
+        cotizaciones.filter(function(item) {
+            return item.id !== id;
+        });
+
+    localStorage.setItem(
+        "cotizaciones",
+        JSON.stringify(cotizaciones)
+    );
+
+    mostrarCotizaciones();
+
+}
+
+
+mostrarCotizaciones();
+
+</script>
+
+</body>
+</html>

@@ -1,0 +1,77 @@
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contacto</title>
+    <link rel="stylesheet" href="Estilo.css">
+</head>
+
+<body>
+
+<header>
+    <h1>Contacto</h1>
+    <p>Comunícate con Teatro Don Juan</p>
+</header>
+
+<nav>
+    <ul>
+        <li><a href="index.html">Inicio</a></li>
+        <li><a href="obras.html">Obras</a></li>
+        <li><a href="contacto.html">Contacto</a></li>
+        <li><a href="cotizaciones.html">Cotizaciones</a></li>
+    </ul>
+</nav>
+
+<main>
+
+    <div class="tarjeta">
+
+        <h2>Información de Contacto</h2>
+
+        <p><strong>Teléfono:</strong> 1234-5678</p>
+        <p><strong>Correo:</strong> teatrodonjuan@gmail.com</p>
+        <p><strong>Dirección:</strong> Ciudad de Guatemala</p>
+
+    </div>
+
+    <div class="tarjeta">
+
+        <h2>Formulario de Contacto</h2>
+
+        <form id="formContacto">
+
+            <label for="nombre">Nombre:</label>
+            <input type="text" id="nombre" required>
+
+            <label for="correo">Correo:</label>
+            <input type="email" id="correo" required>
+
+            <label for="mensaje">Mensaje:</label>
+            <textarea id="mensaje" rows="5" required></textarea>
+
+            <input type="submit" value="Enviar">
+
+        </form>
+
+        <p id="mensajeEnviado"></p>
+
+    </div>
+
+</main>
+
+<script>
+
+    document.getElementById("formContacto").addEventListener("submit", function(event) {
+
+        event.preventDefault();
+
+        document.getElementById("mensajeEnviado").textContent =
+            "Gracias por comunicarte con Teatro Don Juan. Tu mensaje ha sido recibido.";
+
+        document.getElementById("formContacto").reset();
+
+    });
+
+</script>
+
+</body>
+</html>

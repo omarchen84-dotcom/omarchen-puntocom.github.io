@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Teatro Don Juan</title>
+    <link rel="stylesheet" href="Estilo.css">
+</head>
+
+<body>
+
+<header>
+    <h1>Teatro Don Juan</h1>
+    <p>Disfruta de las mejores obras teatrales</p>
+</header>
+
+<nav>
+    <ul>
+        <li><a href="index.html">Inicio</a></li>
+        <li><a href="obras.html">Obras</a></li>
+        <li><a href="contacto.html">Contacto</a></li>
+        <li><a href="cotizaciones.html">Cotizaciones</a></li>
+    </ul>
+</nav>
+
+<main>
+
+    <div class="tarjeta">
+        <h2>Romeo y Julieta</h2>
+        <p>Una historia clásica de amor escrita por William Shakespeare.</p>
+    </div>
+
+    <div class="tarjeta">
+        <h2>La Vida es Sueño</h2>
+        <p>Obra representativa del teatro español.</p>
+    </div>
+
+    <div class="tarjeta">
+        <h2>Disponibilidad de Entradas</h2>
+        <p id="disponibilidad"></p>
+    </div>
+
+    <div class="tarjeta">
+
+        <h2>Cotización para Funciones Teatrales</h2>
+
+        <form id="formCotizacion">
+
+            <label for="nombre">Nombre:</label>
+            <input type="text" id="nombre" name="nombre" required>
+
+            <label for="personas">Cantidad de personas:</label>
+            <input type="number" id="personas" name="personas" min="1" required>
+
+            <input type="submit" value="Solicitar Cotización">
+
+        </form>
+
+        <div id="resultado"></div>
+
+    </div>
+
+    <div class="contenedor">
+
+        <img src="https://i.pinimg.com/736x/30/4e/51/304e51c1803c563b70bf847e12ef65be.jpg"
+             alt="Romeo y Julieta">
+
+        <img src="https://i.pinimg.com/1200x/dd/ba/d2/ddbad20a7dbb99f95715a64ebe947661.jpg"
+             alt="La Vida es Sueño">
+
+    </div>
+
+</main>
+
+<script>
+
+    // Disponibilidad de entradas
+    let entradas = 30;
+
+    if (entradas > 0) {
+        document.getElementById("disponibilidad").textContent =
+            "Hay entradas disponibles.";
+    } else {
+        document.getElementById("disponibilidad").textContent =
+            "Entradas agotadas.";
+    }
+
+
+    // Formulario de cotización
+    document.getElementById("formCotizacion").addEventListener("submit", function(event) {
+
+        event.preventDefault();
+
+        let nombre = document.getElementById("nombre").value;
+        let personas = document.getElementById("personas").value;
+
+        let cotizaciones = JSON.parse(localStorage.getItem("cotizaciones")) || [];
+
+        let nuevaCotizacion = {
+            id: Date.now(),
+            nombre: nombre,
+            personas: personas,
+            fecha: new Date().toLocaleString()
+        };
+
+        cotizaciones.push(nuevaCotizacion);
+
+        localStorage.setItem("cotizaciones", JSON.stringify(cotizaciones));
+
+        document.getElementById("resultado").innerHTML =
+            "<p>Gracias, " + nombre + ".</p>" +
+            "<p>Su cotización para " + personas +
+            " personas fue registrada correctamente.</p>";
+
+        document.getElementById("formCotizacion").reset();
+
+    });
+
+</script>
+
+</body>
+</html>
